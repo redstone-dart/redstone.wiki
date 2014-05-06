@@ -1,0 +1,130 @@
+The `@Route` annotation is used to bind a function or method to a URL:
+
+```Dart
+@app.Route("/")
+helloWorld() => "Hello, World!";
+```
+
+The returned value will be serialized to the client according to its type. For example, if the value is a String, the client will receive a *text/plain* response.
+
+Returned Value | Response type
+---------------|---------------
+String         | text/plain
+Map or List    | application/json
+File           | (MimeType of the file)
+
+If a Future is returned, then the framework will wait for its completion. 
+
+```Dart
+@app.Route("/")
+helloWorld() => new Future(() => "Hello, World!");
+```
+
+For other types, bloodless will convert the value to a String, and send it as *text/plain*.
+
+Also, it's possible to override the content type of the response:
+
+```Dart
+@app.Route("/", responseType: "text/xml")
+getXml() => "<root><node>text</node></root>";
+```
+
+## Parameters
+
+### Path segments
+
+It's possible to bind path segments with arguments:
+
+```Dart
+@app.Route("/user/:username")
+helloUser(String username) => "hello $username";
+```
+
+The argument doesn't need to be a String. If it's an int, for example, bloodless will try to convert the value for you (if the conversion fails, a 400 status code is sent to the client).
+
+```Dart
+@app.Route("/user/:username/:addressId")
+getAddress(String username, int addressId) {
+  ...
+};
+```
+
+The supported types are: int, double and bool
+
+### Query parameters
+
+Use the `QueryParam` annotation to access a query parameter
+
+```Dart
+@app.Route("/user")
+getUser(@app.QueryParam("id") int userId) {
+  ...
+};
+```
+
+Like path parameters, the argument doesn't need to be a String. 
+
+### Request body
+
+You can access the request body as a form, json or text
+
+```Dart
+@app.Route("/adduser", methods: const [app.POST])
+addUser(@app.Body(app.JSON) Map json) {
+  ...
+};
+```
+
+```Dart
+@app.Route("/adduser", methods: const [app.POST])
+addUser(@app.Body(app.FORM) Map form) {
+  ...
+};
+```
+
+## HTTP Methods
+
+By default, a route only responds to GET requests. You can change that with the `methods` arguments:
+
+```Dart
+@app.Route("/user/:username", methods: const [app.GET, app.POST])
+helloUser(String username) => "hello $username";
+```
+
+## Multipart requests (file uploads)
+
+By default, Bloodless will refuse any multipart request. If your method needs to receive a multipart request, you can set `Route.allowMultipartRequest = true`. Example:
+
+```Dart
+@app.Route("/adduser", methods: const [app.POST], allowMultipartRequest: true)
+addUser(@app.Body(app.FORM) Map form) {
+  var file = form["file"];
+  print(file.filename);
+  print(file.contentType);
+  print(file.content);
+  ...
+};
+```
+
+## The request object
+
+You can use the global `request` object to access the request's information and content:
+
+```Dart
+@app.Route("/user", methods: const [app.GET, app.POST])
+user() {
+  if (app.request.method == app.GET) {
+    ...
+  } else if (app.request.method == app.POST) {
+    
+    if (app.request.bodyType == app.JSON) {
+      var json = app.request.body;
+      ...
+    } else {
+      ...
+    }
+  }
+};
+```
+
+Each request is tied to its own [Zone](https://www.dartlang.org/articles/zones/), so it's also safe to access the request object in async operations.
