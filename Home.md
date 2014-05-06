@@ -1,0 +1,33 @@
+###Introduction
+Bloodless is a server-side, metadata driven microframework for [Dart](https://www.dartlang.org/). 
+
+####How it works?
+Bloodless allows you to easily publish your functions and classes through a web interface, by just adding some annotations to them. 
+
+```dart
+
+import 'package:bloodless/server.dart' as app;
+
+@app.Route("/")
+helloWorld() => "Hello, World!";
+
+main() {
+  app.setupConsoleLog();
+  app.start();
+}
+``` 
+Does this example look familiar? Bloodless took a lot of ideas and concepts from the Python's [Flask](http://flask.pocoo.org/) microframework.
+
+###Quick Start Guide
+* [[Installation]]
+* [[Feature tour]]
+
+###Reference
+* [[Routes]]
+* [[Interceptors]]
+* [[Error handlers]]
+* [[Groups]]
+* [[Dependency Injection]]
+* [[Unit test API]]
+* [[Server Configuration]]
+* [[Deploy]]
