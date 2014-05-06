@@ -1,6 +1,6 @@
 ##Routes
 
-To bind a function with a url, just use the `@Route` annotation
+To bind a function with an URL, just use the `@Route` annotation
 
 ```Dart
 @app.Route("/")
