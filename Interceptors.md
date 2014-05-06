@@ -1,0 +1,111 @@
+The `@Interceptor` annotation is used to define an interceptor:
+
+```Dart
+@app.Interceptor(r'/.*')
+handleResponseHeader() {
+  app.request.response.headers.add("Access-Control-Allow-Origin", "*");
+  app.chain.next();
+}
+```
+
+## The chain object
+
+Each request is actually a chain, composed by 0 or more interceptors, and a target. A target is a function annotated with `Route`, or a static file. An interceptor is a structure that allows you to apply a common behavior to a group of targets. For example, you can use a interceptor to apply a security constraint, or to manage a resource:
+
+```Dart
+@app.Interceptor(r'/admin/.*')
+adminFilter() {
+  if (app.request.session["username"] != null) {
+    app.chain.next();
+  } else {
+    app.chain.interrupt(statusCode: HttpStatus.UNAUTHORIZED);
+    //or app.redirect("/login.html");
+  }
+}
+```
+
+```Dart
+@app.Interceptor(r'/services/.+')
+dbConnInterceptor() {
+  var conn = new DbConn();
+  app.request.attributes["dbConn"] = conn;
+  app.chain.next(() => conn.close());
+}
+
+@app.Route('/services/find')
+find(@app.Attr() dbConn) {
+  ...
+}
+```
+
+When a request is received, the framework will execute all interceptors that matches the URL, and then will look for a valid route. If a route is found, it will be executed, otherwise the server will look for a static file.
+
+Each interceptor must call the `chain.next()` or `chain.interrupt()` methods, otherwise, the request will be stuck. The `chain.next()` method can receive a callback, that is executed when the target completes. All callbacks are executed in the reverse order they are created. If a callback returns a `Future`, then the next callback will execute only when the future completes.
+
+For example, consider this script:
+
+```Dart
+@app.Route("/")
+helloWorld() => "target\n";
+
+@app.Interceptor(r'/.*', chainIdx: 0)
+interceptor1() {
+  app.request.response.write("interceptor 1 - before target\n");
+  app.chain.next(() {
+    app.request.response.write("interceptor 1 - after target\n");
+  });
+}
+
+@app.Interceptor(r'/.*', chainIdx: 1)
+interceptor2() {
+  app.request.response.write("interceptor 2 - before target\n");
+  app.chain.next(() {
+    app.request.response.write("interceptor 2 - after target\n");
+  });
+}
+
+main() {
+
+  app.setupConsoleLog();
+  app.start();
+  
+}
+```
+
+When you access http://127.0.0.1:8080/, the result is:
+
+```
+interceptor 1 - before target
+interceptor 2 - before target
+target
+interceptor 2 - after target
+interceptor 1 - after target
+```
+
+It's also possible to verify if the target threw an error (if there is an error handler registered, it will be invoked before the callback):
+
+```Dart
+@app.Interceptor(r'/.*')
+interceptor() {
+  app.chain.next(() {
+    if (app.chain.error != null) {
+      ...
+    }
+  });
+}
+```
+
+## The request body
+
+By default, Bloodless won't parse the request body until all interceptors are called. If your interceptor need to inspect the request body, you must set `parseRequestBody = true`. Example:
+
+```Dart
+@app.Interceptor(r'/service/.+', parseRequestBody: true)
+verifyRequest() {
+  //if parseRequestBody is not setted, request.body is null
+  print(app.request.body);
+  app.chain.next();
+}
+
+```
+
