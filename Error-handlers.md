@@ -1,4 +1,4 @@
-The @ErrorHandler annotation is used to define an error handler:
+The `@ErrorHandler` annotation is used to define an error handler:
 
 ```Dart
 @app.ErrorHandler(HttpStatus.NOT_FOUND)
