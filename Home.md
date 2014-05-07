@@ -1,7 +1,7 @@
 ###Introduction
 Bloodless is a server-side, metadata driven microframework for [Dart](https://www.dartlang.org/). 
 
-####How it works?
+####How does it work?
 Bloodless allows you to easily publish your functions and classes through a web interface, by just adding some annotations to them. 
 
 ```dart
