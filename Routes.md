@@ -106,6 +106,24 @@ addUser(@app.Body(app.FORM) Map form) {
 };
 ```
 
+## Matching sub paths
+
+If you set `Route.matchSubPaths = true`, then the route will matches requests which path starts with the URL pattern. Example:
+
+```Dart
+@app.Route('/path', matchSubPaths: true)
+service() {
+ ...
+}
+
+@app.Route('/path/subpath')
+serviceB() {
+ ...
+}
+```
+
+If a request for `/path/subpath` is received, then `serviceB` is executed, but if a request for `/path/another_path` is received, `service` is executed.
+
 ## The request object
 
 You can use the global `request` object to access the request's information and content:
