@@ -205,10 +205,10 @@ import 'package:your_package_name/services.dart';
 
 main() {
 
-  //load the services in 'services' library
+  //load handlers in 'services' library
   setUp(() => app.setUp([#services]);
   
-  //remove all loaded services
+  //remove all loaded handlers
   tearDown(() => app.tearDown());
   
   test("hello service", () {
