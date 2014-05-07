@@ -31,3 +31,6 @@ Does this example look familiar? Bloodless took a lot of ideas and concepts from
 * [[Unit test]]
 * [[Server Configuration]]
 * [[Deploy]]
+
+###Improve this wiki
+Found a problem? Feel free to improve this wiki :)
