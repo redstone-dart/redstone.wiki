@@ -1,4 +1,4 @@
-The `@Route` annotation is used to bind a function or method to a URL:
+The `@Route` annotation is used to bind a function or method to an URL:
 
 ```Dart
 @app.Route("/")
@@ -20,7 +20,7 @@ If a Future is returned, then the framework will wait for its completion.
 helloWorld() => new Future(() => "Hello, World!");
 ```
 
-For other types, bloodless will convert the value to a String, and send it as *text/plain*.
+For other types, Redstone.dart will convert the value to a String, and send it as *text/plain*.
 
 Also, it's possible to override the content type of the response:
 
@@ -40,7 +40,7 @@ It's possible to bind path segments with arguments:
 helloUser(String username) => "hello $username";
 ```
 
-The argument doesn't need to be a String. If it's an int, for example, bloodless will try to convert the value for you (if the conversion fails, a 400 status code is sent to the client).
+The argument doesn't need to be a String. If it's an int, for example, the framework will try to convert the value for you (if the conversion fails, a 400 status code is sent to the client).
 
 ```Dart
 @app.Route("/user/:username/:addressId")
@@ -53,7 +53,7 @@ The supported types are: int, double and bool
 
 ### Query parameters
 
-Use the `QueryParam` annotation to access a query parameter
+Use the `@QueryParam` annotation to access a query parameter
 
 ```Dart
 @app.Route("/user")
@@ -93,7 +93,7 @@ helloUser(String username) => "hello $username";
 
 ## Multipart requests (file uploads)
 
-By default, Bloodless will refuse any multipart request. If your method needs to receive a multipart request, you can set `Route.allowMultipartRequest = true`. Example:
+By default, Redstone.dart will refuse any multipart request. If your method needs to receive a multipart request, you can set `Route.allowMultipartRequest = true`. Example:
 
 ```Dart
 @app.Route("/adduser", methods: const [app.POST], allowMultipartRequest: true)
