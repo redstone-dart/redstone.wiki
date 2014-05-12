@@ -13,7 +13,7 @@ During development, you will probably need to set `followLinks = true` and `jail
 
 ## Logging
 
-Bloodless provides a helper method to set a simple log handler, that outputs the messages to the console:
+Redstone.dart provides a helper method to set a simple log handler, that outputs the messages to the console:
 
 ```Dart
 app.setupConsoleLog();
