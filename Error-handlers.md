@@ -32,5 +32,5 @@ class User {
 }
 ```
 
-When an error happens, Bloodless will invoke the most specific handler for the request.
+When an error happens, Redstone.dart will invoke the most specific handler for the request.
 
