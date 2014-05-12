@@ -10,7 +10,7 @@ Example:
 ```Dart
 library services;
 
-import 'package:bloodless/server.dart' as app;
+import 'package:redstone/server.dart' as app;
 
 @app.Route("/user/:username")
 helloUser(String username) => "hello, $username";
@@ -19,8 +19,8 @@ helloUser(String username) => "hello, $username";
 ```Dart
 import 'package:unittest/unittest.dart';
 
-import 'package:bloodless/server.dart' as app;
-import 'package:bloodless/mocks.dart';
+import 'package:redstone/server.dart' as app;
+import 'package:redstone/mocks.dart';
 
 import 'package:your_package_name/services.dart';
 
