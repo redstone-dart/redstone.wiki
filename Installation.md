@@ -1,12 +1,12 @@
-Bloodless is available as a package at [pub](http://pub.dartlang.org/). So, all you have to do is add it as a dependency to your app.
+Redstone.dart is available as a package at [pub](http://pub.dartlang.org/). So, all you have to do is add it as a dependency to your app.
 
 * Create a new Dart package ([manually](http://pub.dartlang.org/doc/) or through Dart Editor)
-* Add bloodless as a dependency in `pubspec.yaml` file
+* Add Redstone.dart as a dependency in `pubspec.yaml` file
 
 ```
 name: my_app
  dependencies:
-   bloodless: any
+   redstone: any
 ```
 - Run `pub get` to update dependencies
 - Create a `bin` directory
@@ -14,7 +14,7 @@ name: my_app
 
 ```dart
 
-import 'package:bloodless/server.dart' as app;
+import 'package:redstone/server.dart' as app;
 
 @app.Route("/")
 helloWorld() => "Hello, World!";
