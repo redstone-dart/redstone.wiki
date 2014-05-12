@@ -1,9 +1,9 @@
-Bloodless uses the [di package](http://pub.dartlang.org/packages/di) to provide dependency injection.
+Redstone.dart uses the [di package](http://pub.dartlang.org/packages/di) to provide dependency injection.
 
 To register a module, use the `addModule()` method:
 
 ```Dart
-import 'package:bloodless/server.dart' as app;
+import 'package:redstone/server.dart' as app;
 import 'package:di/di.dart';
 
 main() {
@@ -48,7 +48,7 @@ class Group {
 
 Interceptors and error handlers can also require dependencies:
 
-```
+```Dart
 @app.Interceptor(r'/services/.+')
 interceptor(ClassA objA, ClassB objB) {
   ...
