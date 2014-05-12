@@ -17,4 +17,4 @@ class UserService {
 }
 ```
 
-The prefix defined with the `Group` annotation, will be prepended in every route and interceptor inside the group.
+The prefix defined with the `@Group` annotation, will be prepended in every route and interceptor inside the group.
