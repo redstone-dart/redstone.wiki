@@ -10,7 +10,7 @@ handleResponseHeader() {
 
 ## The chain object
 
-Each request is actually a chain, composed by 0 or more interceptors, and a target. A target is a function annotated with `Route`, or a static file. An interceptor is a structure that allows you to apply a common behavior to a group of targets. For example, you can use a interceptor to apply a security constraint, or to manage a resource:
+Each request is actually a chain, composed by 0 or more interceptors, and a target. A target is a function annotated with `Route`, or a static file. An interceptor is a structure that allows you to apply a common behavior to a group of targets. For example, you can use an interceptor to apply a security constraint, or to manage a resource:
 
 ```Dart
 @app.Interceptor(r'/admin/.*')
@@ -97,7 +97,7 @@ interceptor() {
 
 ## The request body
 
-By default, Bloodless won't parse the request body until all interceptors are called. If your interceptor need to inspect the request body, you must set `parseRequestBody = true`. Example:
+By default, Redstone.dart won't parse the request body until all interceptors are called. If your interceptor need to inspect the request body, you must set `parseRequestBody = true`. Example:
 
 ```Dart
 @app.Interceptor(r'/service/.+', parseRequestBody: true)
