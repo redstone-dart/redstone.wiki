@@ -7,7 +7,7 @@ To bind a function with an URL, just use the `@Route` annotation
 helloWorld() => "Hello, World!";
 ```
 
-Bloodless will serialize the returned value for you. So, if your function returns a `List` or a `Map`, the client receives a JSON object:
+Redstone.dart will serialize the returned value for you. So, if your function returns a `List` or a `Map`, the client receives a JSON object:
 
 ```Dart
 @app.Route("/user/find/:id")
@@ -127,7 +127,7 @@ class UserService {
 Register one or more modules before calling `app.start()`
 
 ```Dart
-import 'package:bloodless/server.dart' as app;
+import 'package:redstone/server.dart' as app;
 import 'package:di/di.dart';
 
 main() {
@@ -189,7 +189,7 @@ You can easily create mock requests to test your server
 ```Dart
 library services;
 
-import 'package:bloodless/server.dart' as app;
+import 'package:redstone/server.dart' as app;
 
 @app.Route("/user/:username")
 helloUser(String username) => "hello, $username";
@@ -198,8 +198,8 @@ helloUser(String username) => "hello, $username";
 ```Dart
 import 'package:unittest/unittest.dart';
 
-import 'package:bloodless/server.dart' as app;
-import 'package:bloodless/mocks.dart';
+import 'package:redstone/server.dart' as app;
+import 'package:redstone/mocks.dart';
 
 import 'package:your_package_name/services.dart';
 
