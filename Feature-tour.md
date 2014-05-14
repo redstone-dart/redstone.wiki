@@ -206,7 +206,7 @@ import 'package:your_package_name/services.dart';
 main() {
 
   //load handlers in 'services' library
-  setUp(() => app.setUp([#services]);
+  setUp(() => app.setUp([#services]));
   
   //remove all loaded handlers
   tearDown(() => app.tearDown());
