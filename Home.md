@@ -28,6 +28,8 @@ Does this example look familiar? Redstone.dart took a lot of ideas and concepts 
 * [[Error handlers]]
 * [[Groups]]
 * [[Dependency Injection]]
+* [[Importing libraries]]
+* [[Plugins]]
 * [[Unit test]]
 * [[Server Configuration]]
 * [[Deploy]]
