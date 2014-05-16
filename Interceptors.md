@@ -4,7 +4,11 @@ The `@Interceptor` annotation is used to define an interceptor:
 @app.Interceptor(r'/.*')
 handleResponseHeader() {
   app.request.response.headers.add("Access-Control-Allow-Origin", "*");
-  app.chain.next();
+  if (app.request.method == "OPTIONS") {
+    app.chain.interrupt();
+  } else {
+    app.chain.next();
+  }
 }
 ```
 
