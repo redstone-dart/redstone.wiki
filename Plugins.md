@@ -11,7 +11,7 @@ printUser(@app.Body() Map json) {
 }
 ```
 
-You can build a plugin to make this job for you. Example:
+You can build a plugin to do this job for you. Example:
 
 ```Dart
 class FromJson {
