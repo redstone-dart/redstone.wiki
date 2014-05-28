@@ -100,6 +100,20 @@ By default, a route only responds to GET requests. You can change that with the 
 helloUser(String username) => "hello $username";
 ```
 
+It's also possible to define multiple routes to the same path and different HTTP methods:
+
+```Dart
+@app.Route("/user", methods: const [app.GET])
+getUser() {
+ ...
+};
+
+@app.Route("/user", methods: const [app.POST])
+postUser(@app.Body(app.JSON) Map user) {
+ ...
+};
+```
+
 ## Multipart requests (file uploads)
 
 By default, Redstone.dart will refuse any multipart request. If your method needs to receive a multipart request, you can set `Route.allowMultipartRequest = true`. Example:
