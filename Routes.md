@@ -20,6 +20,15 @@ If a Future is returned, then the framework will wait for its completion.
 helloWorld() => new Future(() => "Hello, World!");
 ```
 
+If you need to, you can build a response using [Shelf](http://pub.dartlang.org/packages/shelf).
+
+```Dart
+import 'package:redstone/server.dart' as app;
+import 'package:shelf/shelf.dart' as shelf;
+
+@app.Route("/")
+helloWorld() => new shelf.Response.ok("Hello, World!");
+```
 For other types, Redstone.dart will convert the value to a String, and send it as *text/plain*.
 
 Also, it's possible to override the content type of the response:
@@ -146,3 +155,35 @@ user() {
 ```
 
 Each request is tied to its own [Zone](https://www.dartlang.org/articles/zones/), so it's also safe to access the request object in async operations.
+
+## The response object
+
+Sometimes, you need to directly build a HTTP response, or inspect and modify a response created by another handler (a route, interceptor or error handler). For those cases, you can rely on the `response` object, which points to the last response created for the current request. Example:
+
+```Dart
+import 'package:redstone/server.dart' as app;
+
+@app.Interceptor(r'/.*')
+interceptor() {
+  app.chain.next(() {
+    app.response = app.response.change(headers: {
+      "Access-Control-Allow-Origin": "*"
+    });
+  });
+}
+```
+
+Also, if you are building a response inside a **chain callback**, **route** or **error handler**, you can just return it:
+
+```Dart
+import 'package:redstone/server.dart' as app;
+
+@app.Interceptor(r'/.*')
+interceptor() {
+  app.chain.next(() {
+    return app.response.change(headers: {
+      "Access-Control-Allow-Origin": "*"
+    });
+  });
+}
+```
