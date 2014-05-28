@@ -30,6 +30,7 @@ Does this example look familiar? Redstone.dart took a lot of ideas and concepts 
 * [[Dependency Injection]]
 * [[Importing libraries]]
 * [[Plugins]]
+* [[Shelf Middlewares]]
 * [[Unit test]]
 * [[Server Configuration]]
 * [[Deploy]]
