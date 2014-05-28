@@ -45,3 +45,54 @@ main() {
   
 }
 ```
+
+## MockRequest Examples
+
+* GET request: /service
+```Dart
+var req = new MockRequest("/service");
+```
+
+* GET request: /service?param=value
+```Dart
+var req = new MockRequest("/service", queryParams: {"param": "value"});
+```
+
+* POST request: /service, JSON data
+```Dart
+var req = new MockRequest("/service", bodyType: app.JSON, body: {
+  "key1": "value1",
+  "key2": "value2"
+});
+```
+
+* POST request: /service, FORM data
+```Dart
+var req = new MockRequest("/service", bodyType: app.FORM, body: {
+  "key1": "value1",
+  "key2": "value2"
+});
+```
+
+* POST request: /service, FORM data, multipart request
+```Dart
+import "dart:convert";
+import "dart:io";
+
+...
+
+var file = new app.HttpBodyFileUpload(ContentType.parse("text/plain"), 
+                                      "test.txt", 
+                                      UTF8.encode("test"));
+
+var req = new MockRequest("/service", bodyType: app.FORM, body: {
+  "key1": "value1",
+  "file": file
+});
+```
+
+* Mocking a session
+```Dart
+var req = new MockRequest("/service", 
+  session: new MockHttpSession("session_id", {"user": "username"}));
+```
