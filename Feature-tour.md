@@ -97,7 +97,7 @@ handleNotFoundError() => app.redirect("/error/not_found.html");
 @app.ErrorHandler(500)
 handleServerError() {
   print(app.chain.error);
-  app.request.response.write("Server Error.");
+  return new shelf.Response.internalServerError(body: "Server Error.");
 }
 ```
 
