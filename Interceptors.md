@@ -3,13 +3,17 @@ The `@Interceptor` annotation is used to define an interceptor:
 ```Dart
 @app.Interceptor(r'/.*')
 handleResponseHeader() {
-  app.request.response.headers.add("Access-Control-Allow-Origin", "*");
   if (app.request.method == "OPTIONS") {
+    //overwrite the current response and interrupt the chain.
+    app.response = new shelf.Response.ok(null, headers: _createCorsHeader());
     app.chain.interrupt();
   } else {
-    app.chain.next();
+    //process the chain and wrap the response
+    app.chain.next(() => app.response.change(headers: _createCorsHeader()));
   }
 }
+
+_createCorsHeader() => {"Access-Control-Allow-Origin": "*"};
 ```
 
 ## The chain object
@@ -49,22 +53,27 @@ Each interceptor must call the `chain.next()` or `chain.interrupt()` methods, ot
 For example, consider this script:
 
 ```Dart
+import 'package:redstone/server.dart' as app;
+import 'package:shelf/shelf.dart' as shelf;
+
 @app.Route("/")
 helloWorld() => "target\n";
 
 @app.Interceptor(r'/.*', chainIdx: 0)
 interceptor1() {
-  app.request.response.write("interceptor 1 - before target\n");
   app.chain.next(() {
-    app.request.response.write("interceptor 1 - after target\n");
+    return app.response.readAsString().then((resp) =>
+        new shelf.Response.ok(
+          "interceptor 1 - before target\n$resp|interceptor 1 - after target\n"));
   });
 }
 
 @app.Interceptor(r'/.*', chainIdx: 1)
 interceptor2() {
-  app.request.response.write("interceptor 2 - before target\n");
   app.chain.next(() {
-    app.request.response.write("interceptor 2 - after target\n");
+    return app.response.readAsString().then((resp) =>
+        new shelf.Response.ok(
+          "interceptor 2 - before target\n$resp|interceptor 2 - after target\n"));
   });
 }
 
@@ -112,4 +121,3 @@ verifyRequest() {
 }
 
 ```
-
