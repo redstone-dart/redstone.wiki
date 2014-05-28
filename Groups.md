@@ -17,4 +17,27 @@ class UserService {
 }
 ```
 
-The prefix defined with the `@Group` annotation, will be prepended in every route and interceptor inside the group.
+The prefix defined with the `@Group` annotation, will be prepended in every route and interceptor inside the group. If you need to directly bind to the group's path, you can use the `@DefaultRoute` annotation:
+
+```Dart
+@Group("/user")
+class UserService {
+  
+  @app.DefaultRoute()
+  getUser() {
+    ...
+  }
+
+  @app.DefaultRoute(methods: const[app.POST])
+  postUser(@app.Body(app.JSON) Map user) {
+    ...
+  }
+
+  @app.Route("/:id")
+  getUserById(String id) {
+   ...
+  }
+}
+
+```
+
