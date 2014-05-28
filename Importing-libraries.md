@@ -46,7 +46,7 @@ import 'package:myapp/services.dart';
 //this interceptor will be invoked first
 @app.Interceptor("/.+", chainIdx: 0)
 interceptor() {
-  app.request.response.write("interceptor 1");
+  print("interceptor 1");
   app.chain.next();
 }
 
@@ -61,13 +61,13 @@ import 'package:redstone/server.dart' as app;
 
 @app.Interceptor("/.+", chainIdx: 0)
 interceptor() {
-  app.request.response.write("interceptor 2");
+  print("interceptor 2");
   app.chain.next();
 }
 
 @app.Interceptor("/.+", chainIdx: 1)
 interceptor2() {
-  app.request.response.write("interceptor 3");
+  print("interceptor 3");
   app.chain.next();
 }
 ```
