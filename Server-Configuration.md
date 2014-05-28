@@ -4,16 +4,26 @@ Argument       | Default Value
 ---------------|---------------
 host           | "0.0.0.0"
 port           | 8080
-staticDir      | "../web"
-indexFiles     | ["index.html"]
-followLinks    | false
-jailRoot       | true
 
-During development, you will probably need to set `followLinks = true` and `jailRoot = false`, since Dartium will request for .dart files that are not in web folder. Although, doing so in production environment can lead to security issues.
+## Static Files
 
+If you need to serve static files, you can use the [shelf_static](http://pub.dartlang.org/packages/shelf_static) package:
+
+```Dart
+import 'package:redstone/server.dart' as app;
+import 'package:shelf_static/shelf_static.dart';
+
+main() {
+  app.setShelfHandler(createStaticHandler("../web", 
+                                          defaultDocument: "index.html", 
+                                          serveFilesOutsidePath: true));
+  app.setupConsoleLog();
+  app.start();
+}
+```
 ## Logging
 
-Redstone.dart provides a helper method to set a simple log handler, that outputs the messages to the console:
+Redstone.dart provides a helper method to set a simple log handler, which outputs the messages to the console:
 
 ```Dart
 app.setupConsoleLog();
