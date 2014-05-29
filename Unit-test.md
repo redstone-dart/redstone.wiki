@@ -49,16 +49,19 @@ main() {
 ## MockRequest Examples
 
 * GET request: /service
+
 ```dart
 var req = new MockRequest("/service");
 ```
 
 * GET request: /service?param=value
+
 ```dart
 var req = new MockRequest("/service", queryParams: {"param": "value"});
 ```
 
 * POST request: /service, JSON data
+
 ```dart
 var req = new MockRequest("/service", bodyType: app.JSON, body: {
   "key1": "value1",
@@ -67,6 +70,7 @@ var req = new MockRequest("/service", bodyType: app.JSON, body: {
 ```
 
 * POST request: /service, FORM data
+
 ```dart
 var req = new MockRequest("/service", bodyType: app.FORM, body: {
   "key1": "value1",
@@ -75,6 +79,7 @@ var req = new MockRequest("/service", bodyType: app.FORM, body: {
 ```
 
 * POST request: /service, FORM data, multipart request
+
 ```dart
 import "dart:convert";
 import "dart:io";
@@ -92,6 +97,7 @@ var req = new MockRequest("/service", bodyType: app.FORM, body: {
 ```
 
 * Mocking a session
+
 ```dart
 var req = new MockRequest("/service", 
   session: new MockHttpSession("session_id", {"user": "username"}));
