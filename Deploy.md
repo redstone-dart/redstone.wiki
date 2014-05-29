@@ -1,6 +1,7 @@
 The easiest way to build your app is using the [grinder](http://pub.dartlang.org/packages/grinder) library. Redstone.dart provides a simple task to properly copy the server's files to the build folder, which you can use in your build script. Example:
 
 * Create a `build.dart` file inside the `bin` folder
+
 ```dart
 import 'package:grinder/grinder.dart';
 import 'package:grinder/grinder_utils.dart';
