@@ -1,6 +1,6 @@
 The `@Interceptor` annotation is used to define an interceptor:
 
-```Dart
+```dart
 @app.Interceptor(r'/.*')
 handleResponseHeader() {
   if (app.request.method == "OPTIONS") {
@@ -20,7 +20,7 @@ _createCorsHeader() => {"Access-Control-Allow-Origin": "*"};
 
 Each request is actually a chain, composed by 0 or more interceptors, and a target. A target is a function annotated with `Route`, or a static file. An interceptor is a structure that allows you to apply a common behavior to a group of targets. For example, you can use an interceptor to apply a security constraint, or to manage a resource:
 
-```Dart
+```dart
 @app.Interceptor(r'/admin/.*')
 adminFilter() {
   if (app.request.session["username"] != null) {
@@ -32,7 +32,7 @@ adminFilter() {
 }
 ```
 
-```Dart
+```dart
 @app.Interceptor(r'/services/.+')
 dbConnInterceptor() {
   var conn = new DbConn();
@@ -52,7 +52,7 @@ Each interceptor must call the `chain.next()` or `chain.interrupt()` methods, ot
 
 For example, consider this script:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 import 'package:shelf/shelf.dart' as shelf;
 
@@ -97,7 +97,7 @@ interceptor 1 - after target
 
 It's also possible to verify if the target threw an error (if there is an error handler registered, it will be invoked before the callback):
 
-```Dart
+```dart
 @app.Interceptor(r'/.*')
 interceptor() {
   app.chain.next(() {
@@ -112,7 +112,7 @@ interceptor() {
 
 By default, Redstone.dart won't parse the request body until all interceptors are called. If your interceptor need to inspect the request body, you must set `parseRequestBody = true`. Example:
 
-```Dart
+```dart
 @app.Interceptor(r'/service/.+', parseRequestBody: true)
 verifyRequest() {
   //if parseRequestBody is not setted, request.body is null
