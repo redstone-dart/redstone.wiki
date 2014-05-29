@@ -15,12 +15,14 @@ getUser(String id) => {"name": "User", "login": "user"};
 ```
 
 If your function depends on async operations, you can also return a `Future`
+
 ```dart
 @app.Route("/service")
 service() => doSomeAsyncOperation().then((_) => {"success": true});
 ```
 
 You can easily bind path segments and query parameters
+
 ```dart
 @app.Route("/user/find/:type")
 findUsers(String type, @app.QueryParam() String name) {
@@ -29,6 +31,7 @@ findUsers(String type, @app.QueryParam() String name) {
 ```
 
 You can also bind the request body
+
 ```dart
 @app.Route("/user/add", methods: const [app.POST])
 addUser(@app.Body(app.JSON) Map user) {
@@ -37,6 +40,7 @@ addUser(@app.Body(app.JSON) Map user) {
 ```
 
 It's also possible to access the current request object
+
 ```dart
 @app.Route("/service", methods: const [app.GET, app.POST])
 service() {
