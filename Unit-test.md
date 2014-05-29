@@ -7,7 +7,7 @@ Basically, to create a test, you just need to:
 
 Example:
 
-```Dart
+```dart
 library services;
 
 import 'package:redstone/server.dart' as app;
@@ -16,7 +16,7 @@ import 'package:redstone/server.dart' as app;
 helloUser(String username) => "hello, $username";
 ```
 
-```Dart
+```dart
 import 'package:unittest/unittest.dart';
 
 import 'package:redstone/server.dart' as app;
@@ -49,17 +49,17 @@ main() {
 ## MockRequest Examples
 
 * GET request: /service
-```Dart
+```dart
 var req = new MockRequest("/service");
 ```
 
 * GET request: /service?param=value
-```Dart
+```dart
 var req = new MockRequest("/service", queryParams: {"param": "value"});
 ```
 
 * POST request: /service, JSON data
-```Dart
+```dart
 var req = new MockRequest("/service", bodyType: app.JSON, body: {
   "key1": "value1",
   "key2": "value2"
@@ -67,7 +67,7 @@ var req = new MockRequest("/service", bodyType: app.JSON, body: {
 ```
 
 * POST request: /service, FORM data
-```Dart
+```dart
 var req = new MockRequest("/service", bodyType: app.FORM, body: {
   "key1": "value1",
   "key2": "value2"
@@ -75,7 +75,7 @@ var req = new MockRequest("/service", bodyType: app.FORM, body: {
 ```
 
 * POST request: /service, FORM data, multipart request
-```Dart
+```dart
 import "dart:convert";
 import "dart:io";
 
@@ -92,7 +92,7 @@ var req = new MockRequest("/service", bodyType: app.FORM, body: {
 ```
 
 * Mocking a session
-```Dart
+```dart
 var req = new MockRequest("/service", 
   session: new MockHttpSession("session_id", {"user": "username"}));
 ```
