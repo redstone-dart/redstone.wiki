@@ -1,6 +1,6 @@
 The `@Route` annotation is used to bind a function or method to an URL:
 
-```Dart
+```dart
 @app.Route("/")
 helloWorld() => "Hello, World!";
 ```
@@ -15,14 +15,14 @@ File           | (MimeType of the file)
 
 If a Future is returned, then the framework will wait for its completion. 
 
-```Dart
+```dart
 @app.Route("/")
 helloWorld() => new Future(() => "Hello, World!");
 ```
 
 If you need to, you can build a response using [Shelf](http://pub.dartlang.org/packages/shelf).
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 import 'package:shelf/shelf.dart' as shelf;
 
@@ -33,7 +33,7 @@ For other types, Redstone.dart will convert the value to a String, and send it a
 
 Also, it's possible to override the content type of the response:
 
-```Dart
+```dart
 @app.Route("/", responseType: "text/xml")
 getXml() => "<root><node>text</node></root>";
 ```
@@ -44,14 +44,14 @@ getXml() => "<root><node>text</node></root>";
 
 It's possible to bind path segments with arguments:
 
-```Dart
+```dart
 @app.Route("/user/:username")
 helloUser(String username) => "hello $username";
 ```
 
 The argument doesn't need to be a String. If it's an int, for example, the framework will try to convert the value for you (if the conversion fails, a 400 status code is sent to the client).
 
-```Dart
+```dart
 @app.Route("/user/:username/:addressId")
 getAddress(String username, int addressId) {
   ...
@@ -64,7 +64,7 @@ The supported types are: int, double and bool
 
 Use the `@QueryParam` annotation to access a query parameter
 
-```Dart
+```dart
 @app.Route("/user")
 getUser(@app.QueryParam("id") int userId) {
   ...
@@ -77,14 +77,14 @@ Like path parameters, the argument doesn't need to be a String.
 
 You can access the request body as a form, json or text
 
-```Dart
+```dart
 @app.Route("/adduser", methods: const [app.POST])
 addUser(@app.Body(app.JSON) Map json) {
   ...
 };
 ```
 
-```Dart
+```dart
 @app.Route("/adduser", methods: const [app.POST])
 addUser(@app.Body(app.FORM) Map form) {
   ...
@@ -95,14 +95,14 @@ addUser(@app.Body(app.FORM) Map form) {
 
 By default, a route only responds to GET requests. You can change that with the `methods` arguments:
 
-```Dart
+```dart
 @app.Route("/user/:username", methods: const [app.GET, app.POST])
 helloUser(String username) => "hello $username";
 ```
 
 It's also possible to define multiple routes to the same path and different HTTP methods:
 
-```Dart
+```dart
 @app.Route("/user", methods: const [app.GET])
 getUser() {
  ...
@@ -118,7 +118,7 @@ postUser(@app.Body(app.JSON) Map user) {
 
 By default, Redstone.dart will refuse any multipart request. If your method needs to receive a multipart request, you can set `Route.allowMultipartRequest = true`. Example:
 
-```Dart
+```dart
 @app.Route("/adduser", methods: const [app.POST], allowMultipartRequest: true)
 addUser(@app.Body(app.FORM) Map form) {
   var file = form["file"];
@@ -133,7 +133,7 @@ addUser(@app.Body(app.FORM) Map form) {
 
 If you set `Route.matchSubPaths = true`, then the route will matches requests which path starts with the URL pattern. Example:
 
-```Dart
+```dart
 @app.Route('/path', matchSubPaths: true)
 service() {
  ...
@@ -151,7 +151,7 @@ If a request for `/path/subpath` is received, then `serviceB` is executed, but i
 
 You can use the global `request` object to access the request's information and content:
 
-```Dart
+```dart
 @app.Route("/user", methods: const [app.GET, app.POST])
 user() {
   if (app.request.method == app.GET) {
@@ -174,7 +174,7 @@ Each request is tied to its own [Zone](https://www.dartlang.org/articles/zones/)
 
 Sometimes, you need to directly build a HTTP response, or inspect and modify a response created by another handler (a route, interceptor or error handler). For those cases, you can rely on the `response` object, which points to the last response created for the current request. Example:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 
 @app.Interceptor(r'/.*')
@@ -189,7 +189,7 @@ interceptor() {
 
 Also, if you are building a response inside a **chain callback**, **route** or **error handler**, you can just return it:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 
 @app.Interceptor(r'/.*')
