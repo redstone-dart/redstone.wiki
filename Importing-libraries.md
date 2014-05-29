@@ -1,7 +1,7 @@
 Redstone.dart recursively scans all libraries imported by your main script. Example:
 
 - server.dart
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 //all handlers in services.dart will be installed
 import 'package:myapp/services.dart';
@@ -12,7 +12,7 @@ main() {
 }
 ``` 
 - services.dart
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 
 @app.Route("/user/find")
@@ -23,7 +23,7 @@ findUser() {
 
 However, sometimes you need more control on how handlers from other libraries are installed. In these cases, you can use the `@Install` annotation:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 //all handlers in services.dart will be installed under the '/services' path
 @app.Install(urlPrefix: '/services')
@@ -37,7 +37,7 @@ main() {
 
 If the library defines interceptors, you can control the execution order:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 
 @app.Install(chainIdx: 1)
@@ -56,7 +56,7 @@ main() {
 }
 ``` 
 - services.dart
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 
 @app.Interceptor("/.+", chainIdx: 0)
@@ -74,7 +74,7 @@ interceptor2() {
 
 If you want to import a library, but don't need its handlers, you can use the `@Ignore` annotation:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 //handlers defined in services.dart won't be installed
 @app.Ignore()
@@ -88,7 +88,7 @@ main() {
 
 A library is installed only once. So, if you import the same library in different files, its handlers won't be installed twice:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 import 'package:myapp/lib_a.dart';
 import 'package:myapp/lib_b.dart';
@@ -99,7 +99,7 @@ main() {
 }
 ``` 
 - lib_a.dart
-```Dart
+```dart
 library lib_a;
 import 'package:redstone/server.dart' as app;
 import 'package:myapp/lib_c.dart';
@@ -110,7 +110,7 @@ serviceA() {
 }
 ```
 - lib_b.dart
-```Dart
+```dart
 library lib_b;
 import 'package:redstone/server.dart' as app;
 import 'package:myapp/lib_c.dart';
@@ -121,7 +121,7 @@ serviceB() {
 }
 ```
 - lib_c.dart
-```Dart
+```dart
 //lib_c is imported by lib_a and lib_b, but its handlers are installed only once.
 library lib_c;
 import 'package:redstone/server.dart' as app;
