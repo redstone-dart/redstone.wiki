@@ -38,6 +38,7 @@ $ dart bin/build.dart all
 If you plan to deploy your app at [DartVoid](http://www.dartvoid.com/), you won't need a build script (since DartVoid will manage the deploy for you), but you will need to split your app in two projects: `server` and `client`.
 
 DartVoid provides a set of templates (built with the [Vane](http://www.dartvoid.com/vane/) framework) that you can use to bootstrap your app. Below, you can see some of these templates ported to Redstone.dart:
+
 * [Hello World](https://github.com/luizmineo/dartvoid-helloworld)
 * [Guestbook](https://github.com/luizmineo/dartvoid-guestbook)
 * [Todo List](https://github.com/luizmineo/dartvoid-mongo-todo)
