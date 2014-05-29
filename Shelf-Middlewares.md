@@ -1,6 +1,6 @@
 Since v0.5, Redstone.dart is built around the [Shelf](http://pub.dartlang.org/packages/shelf) framework. That means you can use any Shelf middleware or handler in your app:
 
-```Dart
+```dart
 
 main() {
   //Middlewares registered with addShelfMiddleware() will be invoked before
@@ -21,7 +21,7 @@ main() {
 
 For example, you can use [shelf_static](http://pub.dartlang.org/packages/shelf_static) to serve static files:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 import 'package:shelf_static/shelf_static.dart';
 
