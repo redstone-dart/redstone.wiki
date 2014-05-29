@@ -2,7 +2,7 @@ Redstone.dart uses the [di package](http://pub.dartlang.org/packages/di) to prov
 
 To register a module, use the `addModule()` method:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 import 'package:di/di.dart';
 
@@ -21,7 +21,7 @@ main() {
 
 For methods annotated with `@Route`, you can inject objects using the `@Inject` annotation:
 
-```Dart
+```dart
 @app.Route('/service')
 service(@app.Inject() ClassA objA) {
  ...
@@ -30,7 +30,7 @@ service(@app.Inject() ClassA objA) {
 
 Groups can require objects using a constructor:
 
-```Dart
+```dart
 @app.Group('/group')
 class Group {
 
@@ -48,7 +48,7 @@ class Group {
 
 Interceptors and error handlers can also require dependencies:
 
-```Dart
+```dart
 @app.Interceptor(r'/services/.+')
 interceptor(ClassA objA, ClassB objB) {
   ...
