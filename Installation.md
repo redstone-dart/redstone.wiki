@@ -30,8 +30,7 @@ main() {
 
 ```
 $ dart bin/server.dart
-INFO: 2014-02-24 13:16:19.086: Configured target for / : .helloWorld
-INFO: 2014-02-24 13:16:19.102: Setting up VirtualDirectory for /home/user/project/web - followLinks: false - jailRoot: true - index files: [index.html]
+INFO: 2014-02-24 13:16:19.086: Configured target for / [GET] : .helloWorld
 INFO: 2014-02-24 13:16:19.121: Running on 0.0.0.0:8080
 ```
 
