@@ -9,7 +9,7 @@ port           | 8080
 
 If you need to serve static files, you can use the [shelf_static](http://pub.dartlang.org/packages/shelf_static) package:
 
-```Dart
+```dart
 import 'package:redstone/server.dart' as app;
 import 'package:shelf_static/shelf_static.dart';
 
@@ -25,13 +25,13 @@ main() {
 
 Redstone.dart provides a helper method to set a simple log handler, which outputs the messages to the console:
 
-```Dart
+```dart
 app.setupConsoleLog();
 ```
 
 By default, the log level is setted to INFO, which logs the startup process and errors. If you want to see all the log messages, you can set the level to ALL:
 
-```Dart
+```dart
 import 'package:logging/logging.dart';
 
 
@@ -43,7 +43,7 @@ main() {
 
 If you want to output the messages to a different place (for example, a file), you can define your own log handler:
 
-```Dart
+```dart
 Logger.root.level = Level.ALL;
 Logger.root.onRecord.listen((LogRecord rec) {
   ...
