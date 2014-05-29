@@ -1,6 +1,6 @@
 The `@Group` annotation is used to define a group of routes, interceptors and error handlers:
 
-```Dart
+```dart
 @Group("/user")
 class UserService {
   
@@ -19,7 +19,7 @@ class UserService {
 
 The prefix defined with the `@Group` annotation, will be prepended in every route and interceptor inside the group. If you need to directly bind to the group's path, you can use the `@DefaultRoute` annotation:
 
-```Dart
+```dart
 @Group("/user")
 class UserService {
   
