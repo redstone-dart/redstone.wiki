@@ -1,6 +1,7 @@
 Redstone.dart recursively scans all libraries imported by your main script. Example:
 
 - server.dart
+
 ```dart
 import 'package:redstone/server.dart' as app;
 //all handlers in services.dart will be installed
@@ -12,6 +13,7 @@ main() {
 }
 ``` 
 - services.dart
+
 ```dart
 import 'package:redstone/server.dart' as app;
 
@@ -56,6 +58,7 @@ main() {
 }
 ``` 
 - services.dart
+
 ```dart
 import 'package:redstone/server.dart' as app;
 
@@ -99,6 +102,7 @@ main() {
 }
 ``` 
 - lib_a.dart
+
 ```dart
 library lib_a;
 import 'package:redstone/server.dart' as app;
@@ -110,6 +114,7 @@ serviceA() {
 }
 ```
 - lib_b.dart
+
 ```dart
 library lib_b;
 import 'package:redstone/server.dart' as app;
@@ -121,6 +126,7 @@ serviceB() {
 }
 ```
 - lib_c.dart
+
 ```dart
 //lib_c is imported by lib_a and lib_b, but its handlers are installed only once.
 library lib_c;
