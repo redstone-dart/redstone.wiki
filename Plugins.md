@@ -2,7 +2,7 @@ Redstone plugins can dynamically create new routes, interceptors, error handlers
 
 For example, if your app often needs to convert from json data to Dart objects, like this:
 
-```Dart
+```dart
 @app.Route("/user", methods: const[app.POST])
 printUser(@app.Body() Map json) {
   User user = new User();
@@ -13,7 +13,7 @@ printUser(@app.Body() Map json) {
 
 You can build a plugin to do this job for you. Example:
 
-```Dart
+```dart
 class FromJson {
   
   const FromJson();
@@ -38,7 +38,7 @@ FromJsonPlugin(app.Manager manager) {
 ```
 Now, if you install `FromJsonPlugin`, you can use the `@FromJson` annotation:
 
-```Dart
+```dart
 @app.Route("/user", methods: const[app.POST])
 printUser(@FromJson() User user) {
   ...
@@ -53,7 +53,7 @@ main() {
 
 Besides, you can also build a plugin to convert from dart objects to json data:
 
-```Dart
+```dart
 class ToJson {
   
   const ToJson();
@@ -70,7 +70,7 @@ ToJsonPlugin(app.Manager manager) {
 }
 ```
 
-```Dart
+```dart
 @app.Route("/user/find")
 @ToJson()
 findUser() {
