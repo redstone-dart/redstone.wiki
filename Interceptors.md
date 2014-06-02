@@ -18,7 +18,7 @@ _createCorsHeader() => {"Access-Control-Allow-Origin": "*"};
 
 ## The chain object
 
-Each request is actually a chain, composed by 0 or more interceptors, and a target. A target is a function annotated with `Route`, or a static file. An interceptor is a structure that allows you to apply a common behavior to a group of targets. For example, you can use an interceptor to apply a security constraint, or to manage a resource:
+Each request is actually a chain, composed by 0 or more interceptors, and a route. An interceptor is a structure that allows you to apply a common behavior to a group of targets. For example, you can use an interceptor to apply a security constraint, or to manage a resource:
 
 ```dart
 @app.Interceptor(r'/admin/.*')
@@ -46,7 +46,7 @@ find(@app.Attr() dbConn) {
 }
 ```
 
-When a request is received, the framework will execute all interceptors that matches the URL, and then will look for a valid route. If a route is found, it will be executed, otherwise the server will look for a static file.
+When a request is received, the framework will execute all interceptors that matches the URL, and then will look for a valid route. If a route is found, it will be executed.
 
 Each interceptor must call the `chain.next()` or `chain.interrupt()` methods, otherwise, the request will be stuck. The `chain.next()` method can receive a callback, that is executed when the target completes. All callbacks are executed in the reverse order they are created. If a callback returns a `Future`, then the next callback will execute only when the future completes.
 
