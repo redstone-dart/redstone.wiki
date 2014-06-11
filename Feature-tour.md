@@ -156,14 +156,14 @@ service(@app.Inject() ClassA objA) {
 }
 ```
 
-```
+```dart
 @app.Interceptor(r'/services/.+')
 interceptor(ClassA objA, ClassB objB) {
   ...
 }
 ```
 
-```
+```dart
 @app.ErrorHandler(404)
 notFound(ClassB objB) {
   ...
