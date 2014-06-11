@@ -121,3 +121,22 @@ verifyRequest() {
 }
 
 ```
+
+## Controlling execution order
+
+You can control what order interceptors get executed by specifying chainIdx
+
+```dart
+
+@app.Interceptor("/.+", chainIdx: 0)
+interceptor() {
+  print("interceptor 2");
+  app.chain.next();
+}
+
+@app.Interceptor("/.+", chainIdx: 1)
+interceptor2() {
+  print("interceptor 3");
+  app.chain.next();
+}
+```
