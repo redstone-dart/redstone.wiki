@@ -1,4 +1,5 @@
 Basically, to create a test, you just need to:
+
 * Call `setUp()` to load your handlers
 * Create a `MockRequest`
 * Call `dispatch()` to send your request
