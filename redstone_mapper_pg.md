@@ -1,4 +1,4 @@
-PostgreSQL extension for [redstone_mapper](https://github.com/luizmineo/redstone_mapper).
+[redstone_mapper_pg](http://pub.dartlang.org/packages/redstone_mapper_pg) is a PostgreSQL extension for [redstone_mapper](http://pub.dartlang.org/packages/redstone_mapper).
 
 This package is a wrapper for the [postgresql](https://github.com/xxgreg/postgresql) driver.
 
