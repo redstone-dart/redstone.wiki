@@ -91,6 +91,16 @@ addUser(@app.Body(app.FORM) Map form) {
 };
 ```
 
+For json and form, you can request the body as a `QueryMap`, which allows the use of the dot notation
+
+```dart
+@app.Route("/adduser", methods: const [app.POST])
+addUser(@app.Body(app.JSON) QueryMap json) {
+  var name = json.name;
+  ...
+};
+```
+
 ## HTTP Methods
 
 By default, a route only responds to GET requests. You can change that with the `methods` arguments:
