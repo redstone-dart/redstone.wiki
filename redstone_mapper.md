@@ -1,4 +1,4 @@
-redstone_mapper is a set of utilities for handling common tasks in web applications, including:
+[redstone_mapper](http://pub.dartlang.org/packages/redstone_mapper) is a set of utilities for handling common tasks in web applications, including:
 
 * Encoding and decoding of objects to JSON.
 * Data validation.
