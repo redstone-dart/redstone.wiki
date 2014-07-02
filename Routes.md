@@ -20,7 +20,18 @@ If a Future is returned, then the framework will wait for its completion.
 helloWorld() => new Future(() => "Hello, World!");
 ```
 
-If you need to, you can build a response using [Shelf](http://pub.dartlang.org/packages/shelf).
+If you need to respond the request with a status code different than 200, you can return or throw an `ErrorResponse`;
+
+```dart
+@app.Route("/user/:id")
+getUser(int id) {
+  if (id <= 0) {
+    throw new ErrorResponse(400, {"error": "invalid id"});
+  }
+  ...
+}
+```
+You can also build a response using [Shelf](http://pub.dartlang.org/packages/shelf).
 
 ```dart
 import 'package:redstone/server.dart' as app;
