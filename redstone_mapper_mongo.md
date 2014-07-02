@@ -1,4 +1,4 @@
-MongoDB extension for [redstone_mapper](https://github.com/luizmineo/redstone_mapper).
+[redstone_mapper_mongo](http://pub.dartlang.org/packages/redstone_mapper_mongo) is a MongoDB extension for [redstone_mapper](http://pub.dartlang.org/packages/redstone_mapper).
 
 This package is a wrapper for the [mongo_dart](https://github.com/vadimtsushko/mongo_dart) driver.
 
