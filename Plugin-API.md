@@ -1,5 +1,7 @@
 Redstone plugins can dynamically create new routes, interceptors, error handlers, parameter providers and response processors.
 
+**Note: See [redstone_mapper](https://github.com/luizmineo/redstone_mapper) for a more complete serialization plugin**
+
 For example, if your app often needs to convert from json data to Dart objects, like this:
 
 ```dart
