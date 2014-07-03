@@ -26,7 +26,7 @@ If you need to respond the request with a status code different than 200, you ca
 @app.Route("/user/:id")
 getUser(int id) {
   if (id <= 0) {
-    throw new ErrorResponse(400, {"error": "invalid id"});
+    throw new app.ErrorResponse(400, {"error": "invalid id"});
   }
   ...
 }
