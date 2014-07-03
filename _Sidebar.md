@@ -1,3 +1,5 @@
+* [[Home]]
+
 * Quick Start Guide
     * [[Installation]]
     * [[Feature tour]]
