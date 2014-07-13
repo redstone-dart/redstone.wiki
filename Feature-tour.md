@@ -176,7 +176,7 @@ class Group {
 
   ClassA objA;
   
-  Group(ClassA this.objA);
+  Group(this.objA);
   
   @app.Route('/service')
   service() {
