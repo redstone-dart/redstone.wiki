@@ -4,6 +4,26 @@ Argument       | Default Value
 ---------------|---------------
 host           | "0.0.0.0"
 port           | 8080
+protocol       | http
+
+## Secure connections (https)
+
+In order to start a secure server (https), you should specify the optional `secureOptions` argument
+when calling the `start ()` method.
+
+The `secureOptions` is a `Map<Symbol, dynamic>` that will be forwarded to the [`HttpServer.bindSecure()`
+method](https://api.dartlang.org/apidocs/channels/stable/dartdoc-viewer/dart-io.HttpServer#id_bindSecure):
+
+```dart
+import 'package:redstone/server.dart' as app;
+
+main() {
+  app.setupConsoleLog();
+  app.start(secureOptions: {#certificateName: "CN=RedStone"});
+}
+```
+
+See the [`https.dart`](https://github.com/luizmineo/redstone.dart/blob/master/example/https.dart) for a working example.
 
 ## Static Files
 
