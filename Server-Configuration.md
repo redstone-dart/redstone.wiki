@@ -11,8 +11,7 @@ protocol       | http
 In order to start a secure server (https), you should specify the optional `secureOptions` argument
 when calling the `start ()` method.
 
-The `secureOptions` is a `Map<Symbol, dynamic>` that will be forwarded to the [`HttpServer.bindSecure()`
-method](https://api.dartlang.org/apidocs/channels/stable/dartdoc-viewer/dart-io.HttpServer#id_bindSecure):
+The `secureOptions` is a `Map<Symbol, dynamic>` that will be forwarded to the [`HttpServer.bindSecure()`](https://api.dartlang.org/apidocs/channels/stable/dartdoc-viewer/dart-io.HttpServer#id_bindSecure) method:
 
 ```dart
 import 'package:redstone/server.dart' as app;
