@@ -170,7 +170,7 @@ If a request for `/path/subpath` is received, then `serviceB` is executed, but i
 
 Also, you can assign the requested sub path to a parameter, adding a trailing `*` character to the url template. Example:
 
-```
+```dart
 @app.Route('/service/:path*', matchSubPaths: true)
 service(String path) {
  ...
