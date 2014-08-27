@@ -39,6 +39,7 @@ Does this example look familiar? Redstone.dart took a lot of ideas and concepts 
 * [[redstone_mapper]]
 * [[redstone_mapper_mongo]]
 * [[redstone_mapper_pg]]
+* [[redstone_web_socket]]
 
 ###Improve this wiki
 Found a problem? Feel free to improve this wiki :)
