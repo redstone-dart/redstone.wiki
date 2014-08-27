@@ -21,3 +21,4 @@
     * [[redstone_mapper]]
     * [[redstone_mapper_mongo]]
     * [[redstone_mapper_pg]]
+    * [[redstone_web_socket]]
