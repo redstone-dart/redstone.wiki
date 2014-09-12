@@ -25,7 +25,7 @@ main() {
   app.start();
 }
 
-Class User {
+class User {
 
   //The @Field annotation is used to specify
   //the fields that can be serialized.
@@ -62,7 +62,7 @@ annotated with `@Field`.
 
 ```dart
 
-Class User {
+class User {
 
   @Field()
   String username;
@@ -182,7 +182,7 @@ To validate objects, you must provide the target class to the constructor. Also,
 you must annotate with `@Field` all members that can be validated.
 
 ```dart
-Class User {
+class User {
      
   @Field()
   String username;
@@ -210,7 +210,7 @@ if (err != null) {
 Alternatively, you can set the rules directly in the class. 
 
 ```dart
-Class User {
+class User {
    
   @Field()
   @NotEmpty()
@@ -229,7 +229,7 @@ You can also inherit from the `Schema` class, which will provide a `Validator`
 for you.
 
 ```dart
-Class User extends Schema {
+class User extends Schema {
  
   @Field()
   @NotEmpty()
@@ -323,7 +323,7 @@ To encode and decode objects, you can use the `encode()` and `decode()` top leve
 import 'dart:convert';
 import 'package:redstone_mapper/mapper.dart';
 
-Class User {
+class User {
      
   @Field()
   String username;
