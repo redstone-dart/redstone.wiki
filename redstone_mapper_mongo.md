@@ -109,7 +109,7 @@ Future addUser(@Decode() User user) => userService.insert(user);
 ```
 
 You can use the reference ids to query for the real objects
-```
+```dart
 @app.Route("/get/friends/:id")
 @Encode()
 getFriends(@app.Attr() MongoDb dbConn, String id) 
