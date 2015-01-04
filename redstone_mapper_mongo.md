@@ -64,6 +64,13 @@ class User {
 
   @Field()
   String password;
+
+  @ReferenceId()
+  String bestFriend;
+
+  //the field can also be a list
+  @ReferenceId()
+  List<String> friends;
   
 }
 
@@ -101,9 +108,24 @@ Future addUser(@Decode() User user) => userService.insert(user);
 
 ```
 
+You can use the reference ids to query for the real objects
+```
+@app.Route("/get/friends/:id")
+@Encode()
+getFriends(@app.Attr() MongoDb dbConn, String id) 
+{
+    return dbConn.findOne("users", User, where.id(StringToId(id))).then((User user){
+        var friendIds = user.friendIds.map (StringToId).toList();
+        return dbConn.find("users", User, where.oneFrom("_id", friendIds));
+    });
+}
+
+//Useful shortcut
+StringToId (String id) => new ObjectId.fromHexString(id);
+```
 It's also possible to inherit from `MongoDbService`:
 
-```dart
+```
 @app.Group("/services/users")
 Class UserService extends MongoDbService<User> {
 
