@@ -1,5 +1,5 @@
 # GridFS
-With GridFS you can store files using an API _similar_ to Mongo's.
+GridFS is part of Mongo and lets you store files using a _similar_ API.
 
 ### Using GridFS with Redstone Mongo Plugin
 To use GridFS you just have to create a new instance, passing it a `Db` reference found in your `dbConn`
