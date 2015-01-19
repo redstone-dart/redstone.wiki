@@ -40,7 +40,7 @@ newFile(@app.Attr() MongoDb dbConn, @app.Body(app.FORM) Map form)
     //Save content type (you'll need this to properly serve the file latter)
     gridIn.contentType = file.contentType.value;
             
-    return gridIn.save().then((_) => {'success' : true});
+    return gridIn.save().then((_) => {'success' : true, 'id' : gridIn.id.toHexString()});
 }
 ```
 ### AJAX
@@ -55,4 +55,44 @@ HttpRequest.request (path,
 {
     //Handle request here
 });
+```
+### Serving saved files
+//TODO: Add comments and explanations
+```dart
+@app.Route("/getfile/:fileID")
+getFile(@app.Attr() MongoDb dbConn, String fileID)
+{
+    GridFS gridFS = new GridFS (dbConn.innerConn);
+    ObjectId objID = new ObjectId.fromHexString (fileID);
+            
+    return gridFS.findOne (where.id(objID)).then((GridOut gridOut)
+    {          
+        var stream = getData (gridOut);
+        return new shelf.Response.ok(stream, headers: { "Content-Type": gridOut.contentType }); // You'll have to set the content-type of the file
+    });
+}
+
+```
+Where `getData` is
+```dart
+Stream<List<int>> getData (GridOut gridOut)
+{
+    StreamController<List<int>> controller = new StreamController<List<int>>();
+    var n = 0;
+          
+    gridOut.fs.chunks.find(where.eq("files_id", gridOut.id).sortBy('n'))
+    .forEach((Map chunk)
+    {
+        BsonBinary data = chunk["data"];
+        controller.add (data.byteList);
+        n++;
+    })
+    .then((_)
+    {
+        print ("$n Chunks!");
+        controller.close();
+    });
+    
+    return controller.stream;
+}
 ```
