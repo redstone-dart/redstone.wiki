@@ -27,12 +27,13 @@ Then you can receive it in Redstone and store it in GridFS
 @app.Route("/upload", methods: const [app.POST], allowMultipartRequest: true)
 newFile(@app.Attr() MongoDb dbConn, @app.Body(app.FORM) Map form)
 {
-    //Get the form input field "file", Redstone decodes uploads to an HttpBodyFileUpload type for you
+    //Get the form input field "file"
+    //Redstone decodes <input type="file"> fields to an HttpBodyFileUpload for you
     HttpBodyFileUpload file = form ['file'];
 
     var gridFS = new GridFS (dbConn.innerConn);
     
-    //Create a GridFS file with 
+    //Create a GridFS file with content
     var input = new Stream.fromIterable([file.content]);
     var gridIn = gridFS.createFile(input, file.filename);
     
@@ -41,4 +42,17 @@ newFile(@app.Attr() MongoDb dbConn, @app.Body(app.FORM) Map form)
             
     return gridIn.save().then((_) => {'success' : true});
 }
+```
+### AJAX
+If you prefer you can send the file through Dart code and avoid page reload. The easiest get it to work with Redstone is to send the whole `FormElement`. You'll probably use `querySelector` to get the `<form>` element and subscribe to an event. Whatever your method, you can send it to your Redstone server like this
+```
+FormElement form = YOUR_FORM_ELEMENT;
+String path = "upload";
+
+HttpRequest.request (path,
+            method: "POST", 
+            sendData: new FormData (form)).then ((HttpRequest req)
+{
+    //Handle request here
+});
 ```
