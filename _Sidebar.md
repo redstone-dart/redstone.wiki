@@ -20,5 +20,6 @@
 * Plugins
     * [[redstone_mapper]]
     * [[redstone_mapper_mongo]]
+        * [[Mongo Dart's GridFS]]
     * [[redstone_mapper_pg]]
     * [[redstone_web_socket]]
