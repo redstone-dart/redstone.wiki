@@ -14,7 +14,7 @@ newFile(@app.Attr() MongoDb dbConn)
 ```
 
 ### Uploading a File
-The easiest way to upload a file is through an Html `<form>`, if you don't your page reloading you could use the `action` and `submit` combo
+The easiest way to upload a file is through an Html `<form>`, if you don't mind reloading your page you could use the `action` and `submit` combo
 
 ```html
 <form enctype="multipart/form-data" method="POST" action="upload">
