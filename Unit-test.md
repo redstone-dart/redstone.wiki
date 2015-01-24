@@ -42,7 +42,7 @@ main() {
       expect(resp.statusCode, equals(200));
       expect(resp.mockContent, equals("hello, luiz"));
     });
-  })
+  });
   
 }
 ```
