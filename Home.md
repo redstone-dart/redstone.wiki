@@ -1,12 +1,12 @@
-###Introduction
-Redstone.dart is a server-side, metadata driven microframework for [Dart](https://www.dartlang.org/). 
+### Introduction
 
-####How does it work?
-Redstone.dart allows you to easily publish your functions and classes through a web interface, by just adding some annotations to them. 
+Redstone is a server-side, metadata driven microframework for [Dart](https://www.dartlang.org/). 
+
+#### How does it work?
+Redstone allows you to easily publish your functions and classes through a web interface, by just adding some annotations to them. 
 
 ```dart
-
-import 'package:redstone/server.dart' as app;
+import "package:redstone/server.dart" as app;
 
 @app.Route("/")
 helloWorld() => "Hello, World!";
@@ -18,11 +18,11 @@ main() {
 ``` 
 Does this example look familiar? Redstone.dart took a lot of ideas and concepts from the Python's [Flask](http://flask.pocoo.org/) microframework.
 
-###Quick Start Guide
+### Quick Start Guide
 * [[Installation]]
 * [[Feature tour]]
 
-###Reference
+### Reference
 * [[Routes]]
 * [[Interceptors]]
 * [[Error handlers]]
@@ -35,11 +35,12 @@ Does this example look familiar? Redstone.dart took a lot of ideas and concepts 
 * [[Server Configuration]]
 * [[Deploy]]
 
-###Plugins
+### Plugins
+
 * [[redstone_mapper]]
 * [[redstone_mapper_mongo]]
 * [[redstone_mapper_pg]]
 * [[redstone_web_socket]]
 
-###Improve this wiki
+### Improve this wiki
 Found a problem? Feel free to improve this wiki :)
