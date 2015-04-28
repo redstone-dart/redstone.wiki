@@ -25,7 +25,7 @@ The easiest way to upload a file is through an Html `<form>`, if you don't mind 
 Then you can receive it in Redstone and store it in GridFS
 ```dart
 @app.Route("/upload", methods: const [app.POST], allowMultipartRequest: true)
-newFile(@app.Attr() MongoDb dbConn, @app.Body(app.FORM) Map form)
+newFile(@app.Attr() MongoDb dbConn, @app.Body(app.FORM) Map form) async
 {
     //Get the form input field "file"
     //Redstone decodes <input type="file"> fields to an HttpBodyFileUpload for you
@@ -39,8 +39,11 @@ newFile(@app.Attr() MongoDb dbConn, @app.Body(app.FORM) Map form)
     
     //Save content type (you'll need this to properly serve the file latter)
     gridIn.contentType = file.contentType.value;
-            
-    return gridIn.save().then((_) => {'success' : true, 'id' : gridIn.id.toHexString()});
+    
+    //Save file        
+    await gridIn.save();
+    
+    return {'success' : true, 'id' : gridIn.id.toHexString()};
 }
 ```
 ### AJAX
@@ -60,15 +63,17 @@ HttpRequest.request (path,
 //TODO: Add comments and explanations
 ```dart
 @app.Route("/getfile/:fileID")
-getFile(@app.Attr() MongoDb dbConn, String fileID)
+getFile(@app.Attr() MongoDb dbConn, String fileID) async
 {
     GridFS gridFS = new GridFS (dbConn.innerConn);
     ObjectId objID = new ObjectId.fromHexString (fileID);
             
-    return gridFS.findOne (where.id(objID)).then((GridOut gridOut)
-    {          
-        var stream = getData (gridOut);
-        return new shelf.Response.ok(stream, headers: { "Content-Type": gridOut.contentType }); // You'll have to set the content-type of the file
+    GridOut gridOut = await gridFS.findOne (where.id(objID));
+    //Get data
+    var stream = getData (gridOut);
+    
+    // You'll have to set the content-type of the file
+    return new shelf.Response.ok(stream, headers: { "Content-Type": gridOut.contentType }); 
     });
 }
 
