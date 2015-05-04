@@ -126,4 +126,23 @@ dynamicFilePath ()
   return new mvc.Model_Path(model, filePath);
 }
 ```
-`Model_StringTemplate` and `Model_Template` exist to provide similar features.
+`Model_StringTemplate` and `Model_Template` exist to provide similar features, but you can also provide you own class that implements the `mvc.Renderable` interface.
+
+## DataController
+Thanks to the use of annotations the logic of the controller is decoupled from viewing mechanism to the extent one can create different rendering formats and reuse the same function. To maintain a similar experience as with the `ViewController` but targeting JSON as an output you can use `@DataController`. `DataController` is almost equivalent simultaneously using `@app.Route(...)` and `@Encode()` on the same function/method, except that it also works with objects that implement the `mvc.Renderable`interface so you don't have to change your code if you are switching from a `ViewController` to a `DataController`.
+
+In the next example, we create a `ViewController`using the method `viewUpper` that decodes an `Example` from a `form`, transforms all its fields to upper case and renders the a view. Then we create a `DataController` with the exact same functionality but using JSON, were we get the implementation for free since we just reuse the previous method.
+
+```dart
+@mvc.ControllerGroup('/mixing', root: '/lib')
+class ExampleService2 {
+  @mvc.ViewController ('/view', filePath: '/template', methods: const[app.POST], allowMultipartRequest: true)
+  viewUpper (@Decode(from: const[app.FORM]) Example example) => example
+      ..title = example.title.toUpperCase()
+      ..description = example.description.toUpperCase();
+
+  @mvc.DataController ('/json', methods: const[app.POST])
+  jsonUpper (@Decode() Example example) => viewUpper(example);
+}
+```
+While it might be better one the long-run to have separate classes and APIs to distinguish MVC from REST, mixing both might be a nice solution for certain problems, especially when you are still exploring the problem. As a use case, imagine a mostly REST service where you sometimes what to respond `html` to visualize certain data. For this you could maybe create a `ViewController` route on `/resource/:id/render`, the implementation of the function could just reuse the `GET` method on `/resource/:id` similar to the previous example.
