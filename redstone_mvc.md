@@ -73,10 +73,10 @@ viewControllerRoot() => new Example()
   ..title = "MVC"
   ..description = "MVC is very easy with Redstone";
 ``` 
-## ControllerGroup
-You can use a `ViewController` inside a `app.Group` since it only prepends a section to your route's path. However you might also want to specify a common `root` directory to all your `filaPath`s or routes, for this you can use the `ControllerGroup` annotation. `ControllerGroup` extends `Group` and takes the normal `urlPrefix` as first argument and an optional `root` parameters.
+## GroupController
+You can use a `ViewController` inside a `app.Group` since it only prepends a section to your route's path. However you might also want to specify a common `root` directory to all your `filaPath`s or routes, for this you can use the `GroupController` annotation. `GroupController` extends `Group` and takes the normal `urlPrefix` as first argument and an optional `root` parameters.
 ```dart
-@mvc.ControllerGroup('/info', root: '/example/lib')
+@mvc.GroupController('/info', root: '/example/lib')
 class ExampleService1
 {
   @mvc.ViewController ('/A')
@@ -90,11 +90,11 @@ class ExampleService1
     ..description = "Some description of B";
 }
 ```
-If you want to reuse or have more control over which html get rendered, you can set a `root` in the `ControllerGroup` and `filePath` in each `ViewController`.
+If you want to reuse or have more control over which html get rendered, you can set a `root` in the `GroupController` and `filePath` in each `ViewController`.
 
 In the next example, routes will be `/info2/A` and `/info2/B`, but for both their template will be `/example/lib/template.html`.
 ```dart
-@mvc.ControllerGroup('/info2', root: '/example/lib')
+@mvc.GroupController('/info2', root: '/example/lib')
 class ExampleService2
 {
   @mvc.ViewController ('/A', filePath: '/template')
@@ -134,7 +134,7 @@ Thanks to the use of annotations the logic of the controller is decoupled from v
 In the next example, we create a `ViewController`using the method `viewUpper` that decodes an `Example` from a `form`, transforms all its fields to upper case and renders the a view. Then we create a `DataController` with the exact same functionality but using JSON, were we get the implementation for free since we just reuse the previous method.
 
 ```dart
-@mvc.ControllerGroup('/mixing', root: '/lib')
+@mvc.GroupController('/mixing', root: '/lib')
 class ExampleService2 {
   @mvc.ViewController ('/view', filePath: '/template', methods: const[app.POST], allowMultipartRequest: true)
   viewUpper (@Decode(from: const[app.FORM]) Example example) => example
