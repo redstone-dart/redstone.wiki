@@ -17,14 +17,15 @@
   * [[Server Configuration]]
   * [[Deploy]]
 
-* Plugins
-  * Databases
-    * [[redstone_mapper]]
-    * [[redstone_mapper_mongo]]
-      * [[GridFS]]
-    * [[redstone_mapper_pg]]
-    * [[redstone_rethinkdb]]
-  * MVC
-    * [[redstone_mvc]]
-  * Web Sockets
-    * [[redstone_web_socket]]
+* Databases
+  * [[redstone_mapper]]
+  * [[redstone_mapper_mongo]]
+    * [[GridFS]]
+  * [[redstone_mapper_pg]]
+  * [[redstone_rethinkdb]]
+
+* MVC
+  * [[redstone_mvc]]
+
+* Web Sockets
+  * [[redstone_web_socket]]
