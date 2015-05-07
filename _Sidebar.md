@@ -18,10 +18,13 @@
     * [[Deploy]]
 
 * Plugins
-    * [[redstone_mapper]]
-    * [[redstone_mapper_mongo]]
+    * Databases
+      * [[redstone_mapper]]
+      * [[redstone_mapper_mongo]]
         * [[GridFS]]
-    * [[redstone_mapper_pg]]
-    * [[redstone_web_socket]]
-    * [[redstone_mvc]]
-    * [[redstone_rethinkdb]]
+      * [[redstone_mapper_pg]]
+      * [[redstone_rethinkdb]]
+    * MVC
+      * [[redstone_mvc]]
+    * Web Sockets
+      * [[redstone_web_socket]]
