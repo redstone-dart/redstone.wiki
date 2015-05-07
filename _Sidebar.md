@@ -17,8 +17,10 @@
   * [[Server Configuration]]
   * [[Deploy]]
 
-* Databases
+* Serialization
   * [[redstone_mapper]]
+
+* Databases
   * [[redstone_mapper_mongo]]
     * [[GridFS]]
   * [[redstone_mapper_pg]]
