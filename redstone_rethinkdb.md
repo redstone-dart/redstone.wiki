@@ -78,7 +78,7 @@ includes some helper methods for basic CRUD operations; usually methods like `ge
      if (user == null)
        throw new app.ErrorResponse (404, {"error": "User not found"});
  
-     return decode(user, User);
+     return user;
    }
  
  
