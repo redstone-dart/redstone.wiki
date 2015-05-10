@@ -5,8 +5,8 @@ Redstone.dart is available as a package at [pub](http://pub.dartlang.org/). So, 
 
 ```
 name: my_app
- dependencies:
-   redstone: any
+dependencies:
+  redstone: any
 ```
 - Run `pub get` to update dependencies
 - Create a `bin` directory
