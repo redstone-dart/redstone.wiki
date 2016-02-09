@@ -101,5 +101,5 @@ var req = new MockRequest("/service", method: app.POST, bodyType: app.FORM, body
 
 ```dart
 var req = new MockRequest("/service", 
-  session: new MockHttpSession("session_id", {"user": "username"}));
+  session: new MockHttpSession("session_id", values: {"user": "username"}));
 ```
