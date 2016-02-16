@@ -115,7 +115,7 @@ By default, Redstone.dart won't parse the request body until all interceptors ar
 ```dart
 @app.Interceptor(r'/service/.+', parseRequestBody: true)
 verifyRequest() {
-  //if parseRequestBody is not setted, request.body is null
+  //if parseRequestBody is not set, request.body is null
   print(app.request.body);
   app.chain.next();
 }
