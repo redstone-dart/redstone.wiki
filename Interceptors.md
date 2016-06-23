@@ -2,14 +2,13 @@ The `@Interceptor` annotation is used to define an interceptor:
 
 ```dart
 @app.Interceptor(r'/.*')
-handleResponseHeader() {
+handleResponseHeader() async {
   if (app.request.method == "OPTIONS") {
     //overwrite the current response and interrupt the chain.
     app.response = new shelf.Response.ok(null, headers: _createCorsHeader());
-    app.chain.interrupt();
   } else {
     //process the chain and wrap the response
-    app.chain.next(() => app.response.change(headers: _createCorsHeader()));
+    app.response = (await app.chain.next()).change(headers: _createCorsHeader()));
   }
 }
 
