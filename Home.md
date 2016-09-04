@@ -6,7 +6,7 @@ Redstone is a server-side, metadata driven microframework for [Dart](https://www
 Redstone allows you to easily publish your functions and classes through a web interface, by just adding some annotations to them. 
 
 ```dart
-import "package:redstone/server.dart" as app;
+import "package:redstone/redstone.dart" as app;
 
 @app.Route("/")
 helloWorld() => "Hello, World!";
