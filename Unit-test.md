@@ -21,7 +21,6 @@ helloUser(String username) => "hello, $username";
 import 'package:unittest/unittest.dart';
 
 import 'package:redstone/server.dart' as app;
-import 'package:redstone/mocks.dart';
 
 import 'package:your_package_name/services.dart';
 
@@ -35,7 +34,7 @@ main() {
   
   test("hello service", () {
     //create a mock request
-    var req = new MockRequest("/user/luiz");
+    var req = new app.MockRequest("/user/luiz");
     //dispatch the request
     return app.dispatch(req).then((resp) {
       //verify the response
