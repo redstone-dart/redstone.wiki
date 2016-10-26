@@ -51,19 +51,19 @@ main() {
 * GET request: /service
 
 ```dart
-var req = new MockRequest("/service");
+var req = new app.MockRequest("/service");
 ```
 
 * GET request: /service?param=value
 
 ```dart
-var req = new MockRequest("/service", queryParams: {"param": "value"});
+var req = new app.MockRequest("/service", queryParams: {"param": "value"});
 ```
 
 * POST request: /service, JSON data
 
 ```dart
-var req = new MockRequest("/service", method: app.POST, bodyType: app.JSON, body: {
+var req = new app.MockRequest("/service", method: app.POST, bodyType: app.JSON, body: {
   "key1": "value1",
   "key2": "value2"
 });
@@ -72,7 +72,7 @@ var req = new MockRequest("/service", method: app.POST, bodyType: app.JSON, body
 * POST request: /service, FORM data
 
 ```dart
-var req = new MockRequest("/service", method: app.POST, bodyType: app.FORM, body: {
+var req = new app.MockRequest("/service", method: app.POST, bodyType: app.FORM, body: {
   "key1": "value1",
   "key2": "value2"
 });
@@ -90,7 +90,7 @@ var file = new app.HttpBodyFileUpload(ContentType.parse("text/plain"),
                                       "test.txt", 
                                       UTF8.encode("test"));
 
-var req = new MockRequest("/service", method: app.POST, bodyType: app.FORM, body: {
+var req = new app.MockRequest("/service", method: app.POST, bodyType: app.FORM, body: {
   "key1": "value1",
   "file": file
 });
@@ -99,6 +99,6 @@ var req = new MockRequest("/service", method: app.POST, bodyType: app.FORM, body
 * Mocking a session
 
 ```dart
-var req = new MockRequest("/service", 
-  session: new MockHttpSession("session_id", values: {"user": "username"}));
+var req = new app.MockRequest("/service", 
+  session: new app.MockHttpSession("session_id", values: {"user": "username"}));
 ```
